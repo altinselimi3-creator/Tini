@@ -1,0 +1,51 @@
+-- Do not save this file
+-- Always use the loadstring
+
+_bsdata0 = {
+    {3137979137, 1767313629, 362340},
+    3343326374,
+    785507,
+    "\241\0\0\0",
+    "HB1E4HCHF4H1C0DA2D5E0BB4A151FC!B11-AAH65C22!!!E1-E-C-1!DEFEBE2C2CA23CFD36A6553AC042HEHHDE1-2335B3C3B425604C-3!-3-AF1453H-1",
+    "286067c1ab482d85f48e5fc1a8ce40d72661f9146f3e63833a0976204481555b9ceadea787fc7a1e9175667777b15831b893886e321cf84c9564a1dde1d1312f166227d9653839f5937111fbf56c18e6710f074bc33edb0d6995bf21a16f2fb51c4c2f8019b5fd67b64042328eb5ecf07c639d332ffaa050930e9582eda41cce11e370edfbf656f3c2632d9999a456a0b558bcaa61e66aa111dcd3a71642c6724885bfdc1d7386d987323f5956e00c49eea79efb698e875092a60026bae5aadf40a23fa6a4132f6abd"
+}
+
+local folder, hash, loader =
+    "static_content_130525",
+    "7143b8f8ccc2caf4",
+    nil
+
+-- Try loading cached file
+pcall(function()
+    loader = readfile(folder .. "/init-" .. hash .. ".lua")
+end)
+
+if loader and #loader > 2000 then
+    loader = loadstring(loader)
+else
+    loader = nil
+end
+
+if loader then
+    return loader()
+else
+    pcall(makefolder, folder)
+
+    loader = game:HttpGet(
+        "https://cdn.luarmor.net/v4_init_may312.lua" .. (_ca920af6193 or "")
+    )
+
+    writefile(folder .. "/init-" .. hash .. ".lua", loader)
+
+    -- Cleanup old cached loaders
+    pcall(function()
+        for _, file in pairs(listfiles("./" .. folder)) do
+            local match = file:match("(init[%w%-]*).lua$")
+            if match and match ~= ("init-" .. hash) then
+                pcall(delfile, folder .. "/" .. match .. ".lua")
+            end
+        end
+    end)
+
+    return loadstring(loader)()
+end
